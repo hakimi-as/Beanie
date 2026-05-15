@@ -77,7 +77,7 @@
         {{-- Top bar --}}
         <header class="bg-white border-b border-coffee-surface px-8 py-4 flex items-center justify-between">
             <h1 class="text-lg font-bold text-coffee-text">@yield('heading', 'Admin Panel')</h1>
-            <span class="text-sm text-coffee-muted">{{ auth()->user()->name }}</span>
+            <span class="text-sm text-coffee-muted">{{ auth()->user()?->name }}</span>
         </header>
 
         {{-- Flash messages --}}
