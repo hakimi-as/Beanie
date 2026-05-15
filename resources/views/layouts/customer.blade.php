@@ -19,7 +19,7 @@
                 <a href="{{ route('contact.form') }}" class="text-coffee-muted hover:text-coffee-surface transition-colors">Contact</a>
                 @auth
                     <a href="{{ route('order.status') }}" class="text-coffee-muted hover:text-coffee-surface transition-colors">My Orders</a>
-                    <a href="/checkout"
+                    <a href="{{ route('checkout') }}"
                        id="cart-nav-btn"
                        class="bg-coffee-primary text-white px-3 py-1 rounded-full text-sm hidden hover:bg-coffee-accent transition-colors">
                         🛒 Cart (<span id="cart-nav-count">0</span>)
