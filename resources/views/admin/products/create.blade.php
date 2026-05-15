@@ -1,51 +1,62 @@
 @extends('admin.layouts.admin')
 
+@section('title', 'Add Product')
+@section('heading', 'Add Product')
+
 @section('content')
-    <h1 class="text-2xl font-bold mb-4">Add New Product</h1>
+<div class="max-w-xl">
+    <div class="bg-white rounded-xl shadow-sm p-6">
+        @if($errors->any())
+            <div class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded text-sm">
+                @foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach
+            </div>
+        @endif
 
-    @if ($errors->any())
-        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-            <ul class="list-disc pl-5">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+        <form method="POST" action="{{ route('admin.products.store') }}" enctype="multipart/form-data" class="space-y-4">
+            @csrf
 
-    <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data" class="bg-white p-6 rounded shadow-md">
-        @csrf
+            <div>
+                <label class="block text-sm font-semibold text-coffee-text mb-1">Name</label>
+                <input type="text" name="name" value="{{ old('name') }}" required
+                       class="w-full border border-coffee-muted rounded-lg px-3 py-2 text-coffee-text bg-coffee-bg focus:outline-none focus:border-coffee-primary">
+            </div>
 
-        <div class="mb-4">
-            <label for="name" class="block font-semibold mb-1">Product Name</label>
-            <input type="text" name="name" id="name" class="w-full border p-2 rounded" value="{{ old('name') }}" required>
-        </div>
+            <div>
+                <label class="block text-sm font-semibold text-coffee-text mb-1">Description</label>
+                <textarea name="desc" rows="3"
+                          class="w-full border border-coffee-muted rounded-lg px-3 py-2 text-coffee-text bg-coffee-bg focus:outline-none focus:border-coffee-primary">{{ old('desc') }}</textarea>
+            </div>
 
-        <div class="mb-4">
-            <label for="desc" class="block font-semibold mb-1">Description</label>
-            <textarea name="desc" id="desc" class="w-full border p-2 rounded" rows="4">{{ old('desc') }}</textarea>
-        </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-coffee-text mb-1">Price (RM)</label>
+                    <input type="number" name="price" value="{{ old('price') }}" step="0.01" min="0" required
+                           class="w-full border border-coffee-muted rounded-lg px-3 py-2 text-coffee-text bg-coffee-bg focus:outline-none focus:border-coffee-primary">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-coffee-text mb-1">Initial Stock</label>
+                    <input type="number" name="quantity" value="{{ old('quantity', 20) }}" min="0" required
+                           class="w-full border border-coffee-muted rounded-lg px-3 py-2 text-coffee-text bg-coffee-bg focus:outline-none focus:border-coffee-primary">
+                </div>
+            </div>
 
-        <div class="mb-4">
-            <label for="price" class="block font-semibold mb-1">Price (RM)</label>
-            <input type="number" step="0.01" name="price" id="price" class="w-full border p-2 rounded" value="{{ old('price') }}" required>
-        </div>
+            <div>
+                <label class="block text-sm font-semibold text-coffee-text mb-1">Product Image</label>
+                <input type="file" name="img" accept="image/jpeg,image/png"
+                       class="w-full text-sm text-coffee-muted file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-coffee-surface file:text-coffee-text hover:file:bg-coffee-muted">
+            </div>
 
-        <div class="mb-4">
-            <label for="img" class="block font-semibold mb-1">Product Image</label>
-            <input type="file" name="img" id="img" class="w-full border p-2 rounded">
-        </div>
-
-        <div class="flex justify-between mt-4">
-    <a href="{{ route('admin.products.index') }}"
-       class="bg-gray-300 hover:bg-gray-400 text-black py-2 px-4 rounded">
-        Cancel
-    </a>
-
-    <button type="submit"
-        class="bg-gray-300 hover:bg-gray-400 text-black py-2 px-4 rounded">
-    Add Product
-</button>
+            <div class="flex gap-3 pt-2">
+                <button type="submit"
+                        class="bg-coffee-primary text-white px-5 py-2 rounded-lg font-semibold hover:bg-coffee-accent transition-colors">
+                    Add Product
+                </button>
+                <a href="{{ route('admin.products.index') }}"
+                   class="border border-coffee-muted text-coffee-text px-5 py-2 rounded-lg font-semibold hover:bg-coffee-surface transition-colors">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
 </div>
-    </form>
 @endsection
