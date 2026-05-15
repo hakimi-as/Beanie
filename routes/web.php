@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactFormController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\OrderController;
@@ -22,6 +23,7 @@ Route::get('/register', fn() => view('register'));
 
 // Authenticated customer routes
 Route::middleware('auth')->group(function () {
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::get('/profile', fn() => view('profile', ['user' => auth()->user()]))->name('profile');
     Route::post('/orders', [OrderController::class, 'store'])->name('order.store');
     Route::get('/order/status', [OrderController::class, 'status'])->name('order.status');

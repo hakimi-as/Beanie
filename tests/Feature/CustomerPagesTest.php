@@ -22,3 +22,12 @@ it('menu page loads and displays products', function () {
         ->assertStatus(200)
         ->assertViewHas('menuItems');
 });
+
+it('checkout redirects unauthenticated users to login', function () {
+    $this->get('/checkout')->assertRedirect('/login');
+});
+
+it('checkout page loads for authenticated users', function () {
+    $user = User::factory()->create();
+    $this->actingAs($user)->get('/checkout')->assertStatus(200);
+});
