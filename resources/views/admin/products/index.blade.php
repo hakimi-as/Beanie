@@ -29,6 +29,10 @@
             </tr>
         </thead>
         <tbody class="divide-y divide-coffee-surface">
+            @php
+                $catColors = ['hot' => 'bg-amber-100 text-amber-700', 'cold' => 'bg-blue-100 text-blue-700', 'special' => 'bg-purple-100 text-purple-700'];
+                $catLabels = ['hot' => 'Hot ☕', 'cold' => 'Cold 🧊', 'special' => 'Special ✨'];
+            @endphp
             @forelse($products as $product)
             <tr class="{{ $product->quantity < 5 ? 'border-l-4 border-amber-400' : '' }}">
                 <td class="px-5 py-3">
@@ -36,10 +40,6 @@
                     <div class="text-coffee-muted text-xs mt-0.5 truncate max-w-xs">{{ $product->desc }}</div>
                 </td>
                 <td class="px-5 py-3">
-                    @php
-                        $catColors = ['hot' => 'bg-amber-100 text-amber-700', 'cold' => 'bg-blue-100 text-blue-700', 'special' => 'bg-purple-100 text-purple-700'];
-                        $catLabels = ['hot' => 'Hot ☕', 'cold' => 'Cold 🧊', 'special' => 'Special ✨'];
-                    @endphp
                     <span class="text-xs font-medium px-2 py-0.5 rounded-full {{ $catColors[$product->category] ?? 'bg-gray-100 text-gray-600' }}">
                         {{ $catLabels[$product->category] ?? $product->category }}
                     </span>

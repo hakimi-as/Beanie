@@ -9,7 +9,7 @@
     <h1 class="text-4xl font-bold font-serif text-coffee-text mb-2">Our Menu</h1>
     <p class="text-coffee-muted mb-8">Fresh brews made to order. Add your favourites to the cart.</p>
 
-    {{-- Category pills (All only for now — categories added in Phase 4) --}}
+    {{-- Category filter pills --}}
     <div class="flex gap-3 mb-8 flex-wrap" id="category-filters">
         <button data-filter="all"
                 class="filter-pill px-5 py-2 rounded-full font-medium text-sm bg-coffee-primary text-white border-2 border-coffee-primary transition-all">
