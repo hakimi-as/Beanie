@@ -1,93 +1,50 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\ContactFormController;
-use App\Http\Controllers\Admin\ContactFormController as AdminContactFormController; // Alias for admin controller
 use App\Http\Controllers\MenuController;
-use App\Http\Controllers\OrderController; // for user-side order handling
-use App\Http\Controllers\Admin\OrderController as AdminOrderController; // alias for admin order handling
-
-use App\Http\Controllers\Admin\ProductController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\Admin\ContactFormController as AdminContactFormController;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Models\User;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\UserController;
+use Illuminate\Support\Facades\Route;
 
-
-
-Route::get('/contact', [ContactFormController::class, 'showForm'])->name('contact.form');
-
-Route::post('/contact', [ContactFormController::class, 'submitForm'])->name('contact.submit');  // Handle form submission
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
-    Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
-    // Define the resource route with alias
-    Route::resource('contact_forms', AdminContactFormController::class);
-});
-    Route::resource('orders', OrderController::class);
-    Route::put('orders/{orderId}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
-});
-Route::get('/order-status', [OrderController::class, 'status'])->name('orders.status');
-
-Route::get('/', function () {
-    return redirect()->route('login');
-});
-Route::put('/admin/products/{id}/updateQuantity', [ProductController::class, 'updateQuantity'])->name('admin.products.updateQuantity');
-Route::get('welcome', function () {
-    return view('welcome')->with('message', session('message'));
-})->name('welcome');
-Route::post('/logout', function () {
-    Auth::logout();
-    return redirect()->route('login');
-})->name('logout');
-Route::get('profile', function () {
-    $email = session('profile_email');
-
-    if (!$email) {
-        return redirect()->route('login')->with('message', 'Please login first.');
-    }
-
-    $user = User::where('email', $email)->first();
-
-    if (!$user) {
-        return redirect()->route('login')->with('message', 'User not found.');
-    }
-
-    return view('profile', ['user' => $user]);
-})->name('profile');
-
-
-Route::put('/admin/orders/{orderId}/status', [AdminOrderController::class, 'updateStatus'])->name('admin.orders.updateStatus');
-Route::get('/order/unsuccessful', function () {
-    return view('unsuccessful'); // This is the view for unsuccessful payment
-})->name('order.unsuccessful');
-
-Route::delete('/admin/orders/{order}', [AdminOrderController::class, 'destroy'])->name('admin.orders.destroy');
-
-
-Route::middleware('auth')->group(function () {
-    Route::post('/order', [OrderController::class, 'store']);
-    Route::get('/order/status', [OrderController::class, 'status'])->name('order.status');
-});
-
-
+// Public routes
+Route::get('/', fn() => view('welcome')->with('message', session('message')))->name('welcome');
 Route::get('/menus', [MenuController::class, 'menus'])->name('menus');
-Route::post('/orders', [OrderController::class, 'store'])->name('order.store');
+Route::get('/contact', [ContactFormController::class, 'showForm'])->name('contact.form');
+Route::post('/contact', [ContactFormController::class, 'submitForm'])->name('contact.submit');
+Route::get('/register', fn() => view('register'));
 
-Route::get('register', function () {
-    return view('register');
+// Authenticated customer routes
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', fn() => view('profile', ['user' => auth()->user()]))->name('profile');
+    Route::post('/orders', [OrderController::class, 'store'])->name('order.store');
+    Route::get('/order/status', [OrderController::class, 'status'])->name('order.status');
+    Route::get('/order/unsuccessful', fn() => view('unsuccessful'))->name('order.unsuccessful');
+    // order.success view (orders/success.blade.php) not yet created — route reserved
+    // Route::get('/order/success', fn() => view('orders.success'))->name('order.success');
 });
 
-Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
-    Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
-    Route::resource('products', App\Http\Controllers\Admin\ProductController::class);
-    Route::resource('orders', App\Http\Controllers\Admin\OrderController::class);
-    Route::resource('users', App\Http\Controllers\Admin\UserController::class);
+// Admin routes — all require auth + admin middleware
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::resource('products', ProductController::class);
+    Route::put('products/{id}/updateQuantity', [ProductController::class, 'updateQuantity'])
+        ->name('products.updateQuantity');
+
+    Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::put('orders/{orderId}/status', [AdminOrderController::class, 'updateStatus'])
+        ->name('orders.updateStatus');
+    Route::delete('orders/{order}', [AdminOrderController::class, 'destroy'])
+        ->name('orders.destroy');
+
+    Route::resource('users', UserController::class)->only(['index', 'destroy']);
+
+    Route::resource('contact_forms', AdminContactFormController::class)
+        ->only(['index', 'show', 'destroy']);
 });
 
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::resource('products', App\Http\Controllers\Admin\ProductController::class);
-    Route::resource('orders', App\Http\Controllers\Admin\OrderController::class);
-    Route::resource('users', App\Http\Controllers\Admin\UserController::class)->only(['index', 'destroy']);
-});
 require __DIR__.'/auth.php';
