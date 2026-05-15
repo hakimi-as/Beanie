@@ -19,7 +19,6 @@ Route::get('/', function () {
 Route::get('/menus', [MenuController::class, 'menus'])->name('menus');
 Route::get('/contact', [ContactFormController::class, 'showForm'])->name('contact.form');
 Route::post('/contact', [ContactFormController::class, 'submitForm'])->name('contact.submit');
-Route::get('/register', fn() => view('register'));
 
 // Authenticated customer routes
 Route::middleware('auth')->group(function () {

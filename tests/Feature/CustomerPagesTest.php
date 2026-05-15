@@ -40,3 +40,11 @@ it('order status page loads for authenticated users', function () {
     $user = User::factory()->create();
     $this->actingAs($user)->get('/order/status')->assertStatus(200);
 });
+
+it('login page loads successfully', function () {
+    $this->get('/login')->assertStatus(200);
+});
+
+it('register page loads successfully', function () {
+    $this->get('/register')->assertStatus(200);
+});
