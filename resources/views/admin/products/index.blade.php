@@ -22,6 +22,7 @@
         <thead class="bg-coffee-surface">
             <tr class="text-coffee-text">
                 <th class="px-5 py-3 text-left font-semibold">Name</th>
+                <th class="px-5 py-3 text-left font-semibold">Category</th>
                 <th class="px-5 py-3 text-left font-semibold">Price</th>
                 <th class="px-5 py-3 text-left font-semibold">Stock</th>
                 <th class="px-5 py-3 text-left font-semibold">Actions</th>
@@ -33,6 +34,15 @@
                 <td class="px-5 py-3">
                     <div class="font-medium text-coffee-text">{{ $product->name }}</div>
                     <div class="text-coffee-muted text-xs mt-0.5 truncate max-w-xs">{{ $product->desc }}</div>
+                </td>
+                <td class="px-5 py-3">
+                    @php
+                        $catColors = ['hot' => 'bg-amber-100 text-amber-700', 'cold' => 'bg-blue-100 text-blue-700', 'special' => 'bg-purple-100 text-purple-700'];
+                        $catLabels = ['hot' => 'Hot ☕', 'cold' => 'Cold 🧊', 'special' => 'Special ✨'];
+                    @endphp
+                    <span class="text-xs font-medium px-2 py-0.5 rounded-full {{ $catColors[$product->category] ?? 'bg-gray-100 text-gray-600' }}">
+                        {{ $catLabels[$product->category] ?? $product->category }}
+                    </span>
                 </td>
                 <td class="px-5 py-3 text-coffee-primary font-semibold">RM {{ number_format($product->price, 2) }}</td>
                 <td class="px-5 py-3">
@@ -63,7 +73,7 @@
             </tr>
             @empty
             <tr>
-                <td colspan="4" class="px-5 py-10 text-center text-coffee-muted">No products yet.</td>
+                <td colspan="5" class="px-5 py-10 text-center text-coffee-muted">No products yet.</td>
             </tr>
             @endforelse
         </tbody>
