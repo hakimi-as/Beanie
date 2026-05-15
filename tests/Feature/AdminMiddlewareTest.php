@@ -8,7 +8,7 @@ it('redirects unauthenticated requests to login', function () {
 
 it('redirects authenticated non-admin users to welcome', function () {
     $user = User::factory()->create(['is_admin' => false]);
-    $this->actingAs($user)->get('/admin')->assertRedirect('/welcome');
+    $this->actingAs($user)->get('/admin')->assertRedirect('/');
 });
 
 it('allows admin users to access the dashboard', function () {
