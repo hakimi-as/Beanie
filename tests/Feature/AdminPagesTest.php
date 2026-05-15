@@ -11,3 +11,7 @@ it('admin products page loads', function () {
 it('admin orders page loads', function () {
     $this->actingAs(adminUser())->get('/admin/orders')->assertStatus(200);
 });
+
+it('admin users page loads', function () {
+    $this->actingAs(adminUser())->get('/admin/users')->assertStatus(200);
+});
