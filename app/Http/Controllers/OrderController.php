@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Exception;
 
@@ -39,79 +40,97 @@ class OrderController extends Controller
             return redirect()->back()->with('error', 'Cart is empty or invalid');
         }
 
-        // Stock check — validate before touching any data
+        // P1-1: Validate cart quantities before any DB work
         foreach ($cart as $productId => $quantity) {
-            $product = Product::find($productId);
-            if (!$product || $product->quantity < $quantity) {
-                $productName = $product ? $product->name : "Product #{$productId}";
-                return redirect()->back()->withErrors([
-                    'stock' => "Sorry, '{$productName}' does not have enough stock for your order.",
-                ]);
+            if (!is_int($quantity) || $quantity <= 0) {
+                return redirect()->back()->withErrors(['stock' => 'Invalid quantity in cart.']);
             }
         }
 
         // Simulate payment (this could be expanded based on actual payment logic)
         $paymentSuccess = $this->processPayment($validated['payment_method']);
 
-    if (!$paymentSuccess) {
-        return redirect()->route('order.unsuccessful'); // Redirecting to the unsuccessful page
-    }
+        if (!$paymentSuccess) {
+            return redirect()->route('order.unsuccessful'); // Redirecting to the unsuccessful page
+        }
 
         // Add dd(auth()->id()); here to check user ID for debugging
         //dd(auth()->id()); // This will dump and die the current authenticated user ID
 
         // If payment is successful, proceed to save the order
         try {
-            // Calculate total price from cart
-            $total = 0;
-            $itemsData = [];
+            // P1-2 + P1-3: Fetch all products once, inside a transaction with a lock to prevent
+            // race conditions between the stock check and decrement operations.
+            return DB::transaction(function () use ($cart, $validated) {
+                // P1-2: Fetch all needed products in a single query (avoids N+1 double-fetch)
+                // P1-3: lockForUpdate prevents concurrent transactions from reading the same rows
+                $productIds = array_map('intval', array_keys($cart));
+                $products = Product::whereIn('id', $productIds)->lockForUpdate()->get()->keyBy('id');
 
-            foreach ($cart as $productId => $quantity) {
-                $product = Product::find($productId);
-                if (!$product) continue;
+                // Stock check — validate before touching any data
+                foreach ($cart as $productId => $quantity) {
+                    $product = $products->get((int) $productId);
+                    if (!$product || $product->quantity < $quantity) {
+                        $productName = $product ? $product->name : "Product #{$productId}";
+                        // Throw an exception to roll back the transaction and surface the error
+                        throw new \RuntimeException("Sorry, '{$productName}' does not have enough stock for your order.");
+                    }
+                }
 
-                $price = $product->price;
-                $total += $price * $quantity;
+                // Calculate total price from cart
+                $total = 0;
+                $itemsData = [];
 
-                $itemsData[] = [
-                    'product_id' => $productId,
-                    'product_name' => $product->name,
-                    'price' => $price,
-                    'quantity' => $quantity,
-                ];
+                foreach ($cart as $productId => $quantity) {
+                    $product = $products->get((int) $productId);
+                    if (!$product) continue;
 
-                // Reduce product stock (quantity) in the products table
-                $product->decrement('quantity', $quantity);
-            }
+                    $price = $product->price;
+                    $total += $price * $quantity;
 
-            // Check if there are valid items
-            if (count($itemsData) === 0) {
-                return redirect()->back()->with('error', 'No valid products found in cart');
-            }
+                    $itemsData[] = [
+                        'product_id' => $productId,
+                        'product_name' => $product->name,
+                        'price' => $price,
+                        'quantity' => $quantity,
+                    ];
 
-            // Create the order in the 'orders' table with the user_id
-            $order = Order::create([
-    'user_id' => auth()->id(),  // This will use the logged-in user's ID
-    'customer_name' => $validated['name'],
-    'customer_email' => $validated['email'],
-    'total' => $total,
-    'payment_method' => $validated['payment_method'],
-]);
+                    // Reduce product stock (quantity) in the products table
+                    $product->decrement('quantity', $quantity);
+                }
 
-            // Insert order items into 'order_items' table
-            foreach ($itemsData as $item) {
-                OrderItem::create([
-                    'order_id' => $order->id,
-                    'product_id' => $item['product_id'],
-                    'product_name' => $item['product_name'],
-                    'price' => $item['price'],
-                    'quantity' => $item['quantity'],
+                // Check if there are valid items
+                if (count($itemsData) === 0) {
+                    throw new \RuntimeException('No valid products found in cart');
+                }
+
+                // Create the order in the 'orders' table with the user_id
+                $order = Order::create([
+                    'user_id' => auth()->id(),  // This will use the logged-in user's ID
+                    'customer_name' => $validated['name'],
+                    'customer_email' => $validated['email'],
+                    'total' => $total,
+                    'payment_method' => $validated['payment_method'],
                 ]);
-            }
 
-            // Return to success page
-            return redirect()->route('order.success');
+                // Insert order items into 'order_items' table
+                foreach ($itemsData as $item) {
+                    OrderItem::create([
+                        'order_id' => $order->id,
+                        'product_id' => $item['product_id'],
+                        'product_name' => $item['product_name'],
+                        'price' => $item['price'],
+                        'quantity' => $item['quantity'],
+                    ]);
+                }
 
+                // Return to success page
+                return redirect()->route('order.success');
+            });
+
+        } catch (\RuntimeException $e) {
+            // Stock check failures and "no valid products" surface here
+            return redirect()->back()->withErrors(['stock' => $e->getMessage()]);
         } catch (\Exception $e) {
             Log::error('Order creation failed: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Order failed to save');
