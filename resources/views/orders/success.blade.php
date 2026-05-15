@@ -1,27 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Confirmed — Beanie</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center">
-    <div class="w-full max-w-md p-8 bg-white rounded-xl shadow-lg text-center">
-        <div class="text-6xl mb-4">☕</div>
-        <h1 class="text-2xl font-bold text-gray-800 mb-2">Order Confirmed!</h1>
-        <p class="text-gray-600 mb-6">Thank you for your order. We'll have it ready for you shortly.</p>
+@extends('layouts.customer')
+
+@section('title', 'Order Confirmed')
+
+@section('content')
+<div class="min-h-[60vh] flex items-center justify-center px-4 py-16">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-10 text-center">
+        <div class="text-7xl mb-4">☕</div>
+        <h1 class="text-3xl font-bold font-serif text-coffee-text mb-2">Order Confirmed!</h1>
+        <p class="text-coffee-muted mb-8">Thank you for your order. We'll have it ready for you shortly.</p>
 
         <div class="flex flex-col gap-3">
             <a href="{{ route('order.status') }}"
-               class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700">
+               class="bg-coffee-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-coffee-accent transition-colors">
                 View My Orders
             </a>
             <a href="{{ route('menus') }}"
-               class="bg-gray-200 text-gray-700 px-6 py-2 rounded-md hover:bg-gray-300">
+               class="bg-coffee-surface text-coffee-text px-6 py-3 rounded-full font-semibold hover:bg-coffee-muted transition-colors border border-coffee-muted">
                 Back to Menu
             </a>
         </div>
     </div>
-</body>
-</html>
+</div>
+@endsection
+
+@push('scripts')
+<script>
+    localStorage.removeItem('beanie_cart');
+</script>
+@endpush
