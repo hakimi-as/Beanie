@@ -41,6 +41,16 @@
             </div>
 
             <div>
+                <label class="block text-sm font-semibold text-coffee-text mb-1">Category</label>
+                <select name="category"
+                        class="w-full border border-coffee-muted rounded-lg px-3 py-2 text-coffee-text bg-coffee-bg focus:outline-none focus:border-coffee-primary">
+                    <option value="hot"     {{ old('category', $product->category) === 'hot'     ? 'selected' : '' }}>Hot ☕</option>
+                    <option value="cold"    {{ old('category', $product->category) === 'cold'    ? 'selected' : '' }}>Cold 🧊</option>
+                    <option value="special" {{ old('category', $product->category) === 'special' ? 'selected' : '' }}>Special ✨</option>
+                </select>
+            </div>
+
+            <div>
                 <label class="block text-sm font-semibold text-coffee-text mb-1">Product Image</label>
                 @if($product->img)
                     <p class="text-xs text-coffee-muted mb-1">Current: {{ $product->img }}</p>

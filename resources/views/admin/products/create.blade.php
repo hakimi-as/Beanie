@@ -41,6 +41,16 @@
             </div>
 
             <div>
+                <label class="block text-sm font-semibold text-coffee-text mb-1">Category</label>
+                <select name="category"
+                        class="w-full border border-coffee-muted rounded-lg px-3 py-2 text-coffee-text bg-coffee-bg focus:outline-none focus:border-coffee-primary">
+                    <option value="hot"     {{ old('category', 'hot') === 'hot'     ? 'selected' : '' }}>Hot ☕</option>
+                    <option value="cold"    {{ old('category', 'hot') === 'cold'    ? 'selected' : '' }}>Cold 🧊</option>
+                    <option value="special" {{ old('category', 'hot') === 'special' ? 'selected' : '' }}>Special ✨</option>
+                </select>
+            </div>
+
+            <div>
                 <label class="block text-sm font-semibold text-coffee-text mb-1">Product Image</label>
                 <input type="file" name="img" accept="image/jpeg,image/png"
                        class="w-full text-sm text-coffee-muted file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-coffee-surface file:text-coffee-text hover:file:bg-coffee-muted">

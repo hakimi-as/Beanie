@@ -37,7 +37,7 @@
              data-price="{{ $product->price }}"
              data-name="{{ $product->name }}"
              data-stock="{{ $product->quantity }}"
-             data-category="all"
+             data-category="{{ $product->category }}"
              id="card-{{ $product->id }}">
 
             {{-- Image area --}}

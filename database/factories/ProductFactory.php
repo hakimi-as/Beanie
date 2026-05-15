@@ -14,6 +14,7 @@ class ProductFactory extends Factory
             'price' => fake()->randomFloat(2, 5, 20),
             'quantity' => 20,
             'img' => null,
+            'category' => 'hot',
         ];
     }
 }

@@ -13,5 +13,5 @@ class Product extends Model
 
     // If you want to allow mass assignment (like Product::create([...]))
     // define which columns are fillable:
-    protected $fillable = ['name', 'desc', 'price', 'img', 'quantity'];
+    protected $fillable = ['name', 'desc', 'price', 'img', 'quantity', 'category'];
 }
