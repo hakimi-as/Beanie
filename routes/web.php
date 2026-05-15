@@ -11,7 +11,10 @@ use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
-Route::get('/', fn() => view('welcome')->with('message', session('message')))->name('welcome');
+Route::get('/', function () {
+    $featured = \App\Models\Product::where('quantity', '>', 0)->take(3)->get();
+    return view('welcome', compact('featured'))->with('message', session('message'));
+})->name('welcome');
 Route::get('/menus', [MenuController::class, 'menus'])->name('menus');
 Route::get('/contact', [ContactFormController::class, 'showForm'])->name('contact.form');
 Route::post('/contact', [ContactFormController::class, 'submitForm'])->name('contact.submit');
