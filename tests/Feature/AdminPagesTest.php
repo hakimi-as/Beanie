@@ -7,3 +7,7 @@ it('admin dashboard loads for admin users', function () {
 it('admin products page loads', function () {
     $this->actingAs(adminUser())->get('/admin/products')->assertStatus(200);
 });
+
+it('admin orders page loads', function () {
+    $this->actingAs(adminUser())->get('/admin/orders')->assertStatus(200);
+});
