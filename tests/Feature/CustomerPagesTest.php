@@ -14,3 +14,11 @@ it('landing page passes featured products to view', function () {
         ->assertStatus(200)
         ->assertViewHas('featured');
 });
+
+it('menu page loads and displays products', function () {
+    Product::factory()->count(3)->create();
+
+    $this->get('/menus')
+        ->assertStatus(200)
+        ->assertViewHas('menuItems');
+});
