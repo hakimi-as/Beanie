@@ -1,0 +1,34 @@
+# Laravel
+/vendor/
+/node_modules/
+/public/build/
+/public/hot/
+/public/storage
+/storage/*.key
+/storage/app/
+/storage/framework/
+/storage/logs/
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+
+# Database
+/database/database.sqlite
+/database/database.sqlite-journal
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Superpowers brainstorm files
+/.superpowers/
+
+# Dependencies lock
+/package-lock.json
