@@ -23,8 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/orders', [OrderController::class, 'store'])->name('order.store');
     Route::get('/order/status', [OrderController::class, 'status'])->name('order.status');
     Route::get('/order/unsuccessful', fn() => view('unsuccessful'))->name('order.unsuccessful');
-    // order.success view (orders/success.blade.php) not yet created — route reserved
-    // Route::get('/order/success', fn() => view('orders.success'))->name('order.success');
+    Route::get('/order/success', fn() => view('orders.success'))->name('order.success');
 });
 
 // Admin routes — all require auth + admin middleware
