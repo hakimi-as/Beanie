@@ -44,7 +44,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::resource('users', UserController::class)->only(['index', 'destroy']);
 
     Route::resource('contact_forms', AdminContactFormController::class)
-        ->only(['index', 'show', 'destroy']);
+        ->only(['index', 'destroy']);
 });
 
 require __DIR__.'/auth.php';
