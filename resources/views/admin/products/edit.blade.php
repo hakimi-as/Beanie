@@ -35,7 +35,7 @@
                 </div>
                 <div>
                     <label class="block text-sm font-semibold text-coffee-text mb-1">Stock</label>
-                    <input type="number" name="quantity" value="{{ old('quantity', $product->quantity) }}" min="0"
+                    <input type="number" name="quantity" value="{{ old('quantity', $product->quantity) }}" min="0" required
                            class="w-full border border-coffee-muted rounded-lg px-3 py-2 text-coffee-text bg-coffee-bg focus:outline-none focus:border-coffee-primary">
                 </div>
             </div>
