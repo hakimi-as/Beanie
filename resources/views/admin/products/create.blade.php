@@ -18,17 +18,17 @@
 
         <div class="mb-4">
             <label for="name" class="block font-semibold mb-1">Product Name</label>
-            <input type="text" name="name" id="name" class="w-full border p-2 rounded" required>
+            <input type="text" name="name" id="name" class="w-full border p-2 rounded" value="{{ old('name') }}" required>
         </div>
 
         <div class="mb-4">
             <label for="desc" class="block font-semibold mb-1">Description</label>
-            <textarea name="desc" id="desc" class="w-full border p-2 rounded" rows="4"></textarea>
+            <textarea name="desc" id="desc" class="w-full border p-2 rounded" rows="4">{{ old('desc') }}</textarea>
         </div>
 
         <div class="mb-4">
             <label for="price" class="block font-semibold mb-1">Price (RM)</label>
-            <input type="number" step="0.01" name="price" id="price" class="w-full border p-2 rounded" required>
+            <input type="number" step="0.01" name="price" id="price" class="w-full border p-2 rounded" value="{{ old('price') }}" required>
         </div>
 
         <div class="mb-4">
