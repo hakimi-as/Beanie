@@ -48,6 +48,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
     Route::resource('contact_forms', AdminContactFormController::class)
         ->only(['index', 'destroy']);
+    Route::post('contact_forms/{contact_form}/mark-read', [AdminContactFormController::class, 'markRead'])
+        ->name('contact_forms.markRead');
 });
 
 require __DIR__.'/auth.php';
