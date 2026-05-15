@@ -31,3 +31,12 @@ it('checkout page loads for authenticated users', function () {
     $user = User::factory()->create();
     $this->actingAs($user)->get('/checkout')->assertStatus(200);
 });
+
+it('order status redirects unauthenticated users to login', function () {
+    $this->get('/order/status')->assertRedirect('/login');
+});
+
+it('order status page loads for authenticated users', function () {
+    $user = User::factory()->create();
+    $this->actingAs($user)->get('/order/status')->assertStatus(200);
+});

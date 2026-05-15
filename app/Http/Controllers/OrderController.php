@@ -138,23 +138,10 @@ class OrderController extends Controller
     }
 
     public function status()
-{
-    $user = auth()->user(); // Ensure the user is authenticated
-
-    if (!$user) {
-        return redirect()->route('login')->with('error', 'Please login to view your orders');
+    {
+        $orders = auth()->user()->orders()->with('orderItems')->latest()->get();
+        return view('orders.status', compact('orders'));
     }
-
-    // Get the orders of the authenticated user
-    $orders = $user->orders;
-
-    // Check if the user has orders
-    if ($orders->isEmpty()) {
-        return redirect()->route('menus')->with('message', 'You have no orders yet.');
-    }
-
-    return view('orders.status', compact('orders'));  // Pass orders to the view
-}
 
 
 
