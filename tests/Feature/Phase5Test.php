@@ -1,0 +1,37 @@
+<?php
+
+use App\Models\Product;
+use App\Models\User;
+
+it('product store rejects missing name', function () {
+    $this->actingAs(adminUser())
+        ->post(route('admin.products.store'), [
+            'desc'     => 'A drink',
+            'price'    => 8.00,
+            'quantity' => 10,
+            'category' => 'hot',
+        ])
+        ->assertSessionHasErrors('name');
+});
+
+it('product store rejects invalid category', function () {
+    $this->actingAs(adminUser())
+        ->post(route('admin.products.store'), [
+            'name'     => 'Test Drink',
+            'price'    => 8.00,
+            'quantity' => 10,
+            'category' => 'invalid_category',
+        ])
+        ->assertSessionHasErrors('category');
+});
+
+it('order store rejects missing cart', function () {
+    $user = User::factory()->create();
+    $this->actingAs($user)
+        ->post('/orders', [
+            'name'           => $user->name,
+            'email'          => $user->email,
+            'payment_method' => 'cod',
+        ])
+        ->assertSessionHasErrors('cart');
+});

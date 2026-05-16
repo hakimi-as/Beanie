@@ -5,27 +5,21 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreOrderRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Exception;
 
 class OrderController extends Controller
 {
-    public function store(Request $request)
+    public function store(StoreOrderRequest $request)
     {
         // Check if user is logged in
         if (!auth()->check()) {
             return redirect()->route('login')->with('error', 'You need to login to place an order');
         }
 
-        // Validate the incoming request
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email',
-            'cart' => 'required',
-            'payment_method' => 'required|string',
-        ]);
+        $validated = $request->validated();
 
         Log::info('Order store request data:', $validated);
 
