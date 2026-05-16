@@ -41,5 +41,21 @@ it('non-COD payment always redirects to order success', function () {
             'cart'           => json_encode([$product->id => 1]),
             'payment_method' => 'online_transfer',
         ])
-        ->assertRedirect(route('order.success'));
+        ->assertRedirect(route('order.success'))
+        ->assertSessionHas('message', 'Payment received. Your order is confirmed.');
+});
+
+it('COD payment gets order placed flash message', function () {
+    $user    = \App\Models\User::factory()->create();
+    $product = \App\Models\Product::factory()->create(['price' => 10.00, 'quantity' => 10]);
+
+    $this->actingAs($user)
+        ->post('/orders', [
+            'name'           => $user->name,
+            'email'          => $user->email,
+            'cart'           => json_encode([$product->id => 1]),
+            'payment_method' => 'cod',
+        ])
+        ->assertRedirect(route('order.success'))
+        ->assertSessionHas('message', 'Order placed! We\'ll prepare your order.');
 });
