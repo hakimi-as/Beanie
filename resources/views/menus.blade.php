@@ -9,6 +9,12 @@
     <h1 class="text-4xl font-bold font-serif text-coffee-text mb-2">Our Menu</h1>
     <p class="text-coffee-muted mb-8">Fresh brews made to order. Add your favourites to the cart.</p>
 
+    {{-- Search --}}
+    <div class="mb-5">
+        <input type="text" id="menu-search" placeholder="Search drinks..."
+               class="w-full md:w-72 border border-coffee-muted rounded-full px-5 py-2.5 text-sm text-coffee-text bg-white focus:outline-none focus:border-coffee-primary transition-colors">
+    </div>
+
     {{-- Category filter pills --}}
     <div class="flex gap-3 mb-8 flex-wrap" id="category-filters">
         <button data-filter="all"
@@ -206,26 +212,36 @@
     updateBar(cart);
     updateNavBadge(cart);
 
-    // Category filter pills
+    // Combined filter: category pill + search query
+    function applyFilters() {
+        var query = (document.getElementById('menu-search') ? document.getElementById('menu-search').value : '').toLowerCase().trim();
+        var activePill = document.querySelector('.filter-pill.bg-coffee-primary');
+        var activeFilter = activePill ? activePill.dataset.filter : 'all';
+        document.querySelectorAll('.product-card').forEach(function(card) {
+            var nameMatch = !query || (card.dataset.name || '').toLowerCase().includes(query);
+            var catMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
+            card.style.display = (nameMatch && catMatch) ? '' : 'none';
+        });
+    }
+
+    // Category pills
     document.querySelectorAll('.filter-pill').forEach(function(pill) {
         pill.addEventListener('click', function() {
-            const filter = this.dataset.filter;
             document.querySelectorAll('.filter-pill').forEach(function(p) {
                 p.classList.remove('bg-coffee-primary', 'text-white', 'border-coffee-primary');
                 p.classList.add('bg-transparent', 'text-coffee-text', 'border-coffee-muted');
             });
             this.classList.remove('bg-transparent', 'text-coffee-text', 'border-coffee-muted');
             this.classList.add('bg-coffee-primary', 'text-white', 'border-coffee-primary');
-            document.querySelectorAll('.product-card').forEach(function(card) {
-                const cat = card.dataset.category;
-                if (filter === 'all' || cat === filter) {
-                    card.style.display = '';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+            applyFilters();
         });
     });
+
+    // Search
+    var searchInput = document.getElementById('menu-search');
+    if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+    }
 
 })();
 </script>
