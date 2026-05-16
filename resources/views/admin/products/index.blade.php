@@ -6,7 +6,7 @@
 @section('content')
 
 <div class="flex items-center justify-between mb-6">
-    <p class="text-coffee-muted text-sm">{{ $products->count() }} products total</p>
+    <p class="text-coffee-muted text-sm">{{ $products->total() }} products total</p>
     <a href="{{ route('admin.products.create') }}"
        class="bg-coffee-primary text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-coffee-accent transition-colors">
         + Add Product
@@ -87,5 +87,11 @@
         </tbody>
     </table>
 </div>
+
+@if($products->hasPages())
+    <div class="mt-4 pagination">
+        {{ $products->links() }}
+    </div>
+@endif
 
 @endsection
