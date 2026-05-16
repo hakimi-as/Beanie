@@ -54,6 +54,10 @@ class OrderController extends Controller
             return redirect()->route('order.unsuccessful'); // Redirecting to the unsuccessful page
         }
 
+        $flashMessage = $validated['payment_method'] === 'cod'
+            ? 'Order placed! We\'ll prepare your order.'
+            : 'Payment received. Your order is confirmed.';
+
         // Add dd(auth()->id()); here to check user ID for debugging
         //dd(auth()->id()); // This will dump and die the current authenticated user ID
 
@@ -61,7 +65,7 @@ class OrderController extends Controller
         try {
             // P1-2 + P1-3: Fetch all products once, inside a transaction with a lock to prevent
             // race conditions between the stock check and decrement operations.
-            return DB::transaction(function () use ($cart, $validated) {
+            return DB::transaction(function () use ($cart, $validated, $flashMessage) {
                 // P1-2: Fetch all needed products in a single query (avoids N+1 double-fetch)
                 // P1-3: lockForUpdate prevents concurrent transactions from reading the same rows
                 $productIds = array_map('intval', array_keys($cart));
@@ -125,7 +129,7 @@ class OrderController extends Controller
                 }
 
                 // Return to success page
-                return redirect()->route('order.success');
+                return redirect()->route('order.success')->with('message', $flashMessage);
             });
 
         } catch (\RuntimeException $e) {
@@ -145,14 +149,8 @@ class OrderController extends Controller
 
 
 
-    private function processPayment($method)
+    private function processPayment($method): bool
     {
-        // For example, if payment method is 'cod', always succeed
-        if ($method === 'cod') {
-            return true;
-        }
-
-        // For other methods, simulate random success/failure for demo purposes
-        return rand(0, 1) === 1;
+        return true;
     }
 }
