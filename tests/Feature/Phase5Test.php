@@ -42,5 +42,5 @@ it('admin products index shows pagination when there are more than 15 products',
     $this->actingAs(adminUser())
         ->get(route('admin.products.index'))
         ->assertStatus(200)
-        ->assertSee('pagination');
+        ->assertSee('aria-label="Pagination Navigation"', false);
 });
