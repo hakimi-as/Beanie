@@ -9,11 +9,17 @@ class Product extends Model
 {
     use HasFactory;
 
-    // If your table is 'products' (default Laravel plural), you don't need to specify the table name
-
-    // If you want to allow mass assignment (like Product::create([...]))
-    // define which columns are fillable:
     protected $fillable = ['name', 'desc', 'price', 'img', 'quantity', 'category', 'is_special'];
 
     protected $casts = ['is_special' => 'boolean'];
+
+    public function imgUrl(): ?string
+    {
+        if (!$this->img) {
+            return null;
+        }
+        return \Illuminate\Support\Str::startsWith($this->img, 'images/')
+            ? asset($this->img)
+            : asset('storage/' . $this->img);
+    }
 }

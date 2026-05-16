@@ -53,7 +53,11 @@
             <div>
                 <label class="block text-sm font-semibold text-coffee-text mb-1">Product Image</label>
                 @if($product->img)
-                    <p class="text-xs text-coffee-muted mb-1">Current: {{ $product->img }}</p>
+                    <div class="mb-2">
+                        <img src="{{ $product->imgUrl() }}" alt="{{ $product->name }}"
+                             class="h-24 w-24 object-cover rounded-lg border border-coffee-muted">
+                        <p class="text-xs text-coffee-muted mt-1">{{ $product->img }}</p>
+                    </div>
                 @endif
                 <input type="file" name="img" accept="image/jpeg,image/png"
                        class="w-full text-sm text-coffee-muted file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-coffee-surface file:text-coffee-text hover:file:bg-coffee-muted">
