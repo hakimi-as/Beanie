@@ -47,13 +47,6 @@ class OrderController extends Controller
             }
         }
 
-        // Simulate payment (this could be expanded based on actual payment logic)
-        $paymentSuccess = $this->processPayment($validated['payment_method']);
-
-        if (!$paymentSuccess) {
-            return redirect()->route('order.unsuccessful'); // Redirecting to the unsuccessful page
-        }
-
         $flashMessage = $validated['payment_method'] === 'cod'
             ? 'Order placed! We\'ll prepare your order.'
             : 'Payment received. Your order is confirmed.';
@@ -149,7 +142,7 @@ class OrderController extends Controller
 
 
 
-    private function processPayment($method): bool
+    private function processPayment(): bool
     {
         return true;
     }
