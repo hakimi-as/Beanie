@@ -9,7 +9,7 @@ it('admin can update an order status', function () {
 
     $this->actingAs($admin)
         ->put(route('admin.orders.updateStatus', $order->id), ['status' => 'completed'])
-        ->assertRedirect();
+        ->assertRedirect(route('admin.orders.index'));
 
     expect($order->fresh()->status)->toBe('completed');
 });
