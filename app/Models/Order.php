@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
+    use HasFactory;
+
     // Add the fields that you want to be mass assignable
     protected $fillable = [
         'user_id',
@@ -18,9 +21,9 @@ class Order extends Model
 
     // Define relationships if needed
     public function user()
-{
-    return $this->belongsTo(User::class);
-}
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function orderItems()
     {
