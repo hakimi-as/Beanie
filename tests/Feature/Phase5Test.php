@@ -44,3 +44,9 @@ it('admin products index shows pagination when there are more than 15 products',
         ->assertStatus(200)
         ->assertSee('aria-label="Pagination Navigation"', false);
 });
+
+it('unknown route returns 404 with custom message', function () {
+    $this->get('/this-route-definitely-does-not-exist-abc123')
+        ->assertStatus(404)
+        ->assertSee('Lost in the coffee aisle');
+});
