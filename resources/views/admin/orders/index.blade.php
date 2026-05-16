@@ -6,16 +6,7 @@
 @section('content')
 
 @php
-    $filter = request('status', 'all');
     $statuses = ['all', 'pending', 'processing', 'completed', 'cancelled'];
-    $counts = [
-        'all'        => $orders->count(),
-        'pending'    => $orders->where('status', 'pending')->count(),
-        'processing' => $orders->where('status', 'processing')->count(),
-        'completed'  => $orders->where('status', 'completed')->count(),
-        'cancelled'  => $orders->where('status', 'cancelled')->count(),
-    ];
-    $filtered = $filter === 'all' ? $orders : $orders->where('status', $filter);
 @endphp
 
 {{-- Filter tabs --}}
@@ -23,7 +14,7 @@
     @foreach($statuses as $s)
     <a href="{{ route('admin.orders.index', ['status' => $s]) }}"
        class="px-4 py-1.5 rounded-full text-sm font-medium transition-colors
-              {{ $filter === $s ? 'bg-coffee-primary text-white' : 'bg-white text-coffee-text border border-coffee-muted hover:border-coffee-primary' }}">
+              {{ $status === $s ? 'bg-coffee-primary text-white' : 'bg-white text-coffee-text border border-coffee-muted hover:border-coffee-primary' }}">
         {{ ucfirst($s) }} <span class="opacity-70">({{ $counts[$s] }})</span>
     </a>
     @endforeach
@@ -47,7 +38,7 @@
             </tr>
         </thead>
         <tbody class="divide-y divide-coffee-surface">
-            @forelse($filtered as $order)
+            @forelse($orders as $order)
             @php
                 $badgeColors = [
                     'pending'    => 'bg-amber-100 text-amber-700',
@@ -93,5 +84,11 @@
         </tbody>
     </table>
 </div>
+
+@if($orders->hasPages())
+    <div class="mt-4">
+        {{ $orders->links() }}
+    </div>
+@endif
 
 @endsection

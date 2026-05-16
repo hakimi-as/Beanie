@@ -35,3 +35,12 @@ it('order store rejects missing cart', function () {
         ])
         ->assertSessionHasErrors('cart');
 });
+
+it('admin products index shows pagination when there are more than 15 products', function () {
+    \App\Models\Product::factory()->count(16)->create();
+
+    $this->actingAs(adminUser())
+        ->get(route('admin.products.index'))
+        ->assertStatus(200)
+        ->assertSee('pagination');
+});

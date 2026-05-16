@@ -19,6 +19,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        \Illuminate\Pagination\Paginator::useTailwind();
+
         \Illuminate\Support\Facades\View::composer('admin.layouts.admin', function ($view) {
             $view->with([
                 'pendingCount' => \App\Models\Order::where('status', 'pending')->count(),
