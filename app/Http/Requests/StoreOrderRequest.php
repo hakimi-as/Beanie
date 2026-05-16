@@ -16,7 +16,7 @@ class StoreOrderRequest extends FormRequest
         return [
             'name'           => 'required|string|max:255',
             'email'          => 'required|email',
-            'cart'           => 'required',
+            'cart'           => 'required|string',
             'payment_method' => 'required|string',
         ];
     }
