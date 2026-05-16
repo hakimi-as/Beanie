@@ -9,6 +9,12 @@
          style="background: linear-gradient(135deg, #3D1F0A 0%, #7B3F00 50%, #A0522D 100%);">
     <div class="relative z-10 px-4 py-20">
         <div class="text-8xl mb-6">☕</div>
+        @if(isset($special) && $special)
+        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-5 py-2 mb-4">
+            <span class="text-yellow-300 text-lg">⭐</span>
+            <span class="text-white text-sm font-semibold">Today's Special: {{ $special->name }} — RM {{ number_format($special->price, 2) }}</span>
+        </div>
+        @endif
         <h1 class="text-5xl md:text-7xl font-bold font-serif text-white mb-4 leading-tight">
             Crafted With Love
         </h1>
