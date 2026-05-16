@@ -16,11 +16,6 @@
         </div>
 
         {{-- Nav --}}
-        @php
-            $pendingCount = \App\Models\Order::where('status', 'pending')->count();
-            $unreadCount  = \App\Models\ContactForm::where('is_read', false)->count();
-        @endphp
-
         <nav class="flex-1 py-4 space-y-1 px-3">
             <a href="{{ route('admin.dashboard') }}"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-coffee-primary text-white' : 'hover:bg-white/10 text-coffee-muted hover:text-coffee-surface' }}">
