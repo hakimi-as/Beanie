@@ -29,3 +29,17 @@ it('landing page special contains the marked product', function () {
     $this->get('/')
         ->assertViewHas('special', fn ($s) => $s?->name === 'Magic Brew');
 });
+
+it('non-COD payment always redirects to order success', function () {
+    $user    = \App\Models\User::factory()->create();
+    $product = \App\Models\Product::factory()->create(['price' => 10.00, 'quantity' => 10]);
+
+    $this->actingAs($user)
+        ->post('/orders', [
+            'name'           => $user->name,
+            'email'          => $user->email,
+            'cart'           => json_encode([$product->id => 1]),
+            'payment_method' => 'online_transfer',
+        ])
+        ->assertRedirect(route('order.success'));
+});
