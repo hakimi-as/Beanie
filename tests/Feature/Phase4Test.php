@@ -15,3 +15,17 @@ it('menu page shows products with category data attributes', function () {
 it('menu page has a search input', function () {
     $this->get('/menus')->assertStatus(200)->assertSee('menu-search');
 });
+
+it('landing page view contains special key', function () {
+    $this->get('/')->assertViewHas('special');
+});
+
+it('landing page special is null when no product is marked', function () {
+    $this->get('/')->assertViewHas('special', null);
+});
+
+it('landing page special contains the marked product', function () {
+    $product = Product::factory()->create(['is_special' => true, 'name' => 'Magic Brew']);
+    $this->get('/')
+        ->assertViewHas('special', fn ($s) => $s?->name === 'Magic Brew');
+});

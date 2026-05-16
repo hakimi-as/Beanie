@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\Route;
 // Public routes
 Route::get('/', function () {
     $featured = \App\Models\Product::where('quantity', '>', 0)->take(3)->get();
-    return view('welcome', compact('featured'))->with('message', session('message'));
+    $special  = \App\Models\Product::where('is_special', true)->first();
+    return view('welcome', compact('featured', 'special'))->with('message', session('message'));
 })->name('welcome');
 Route::get('/menus', [MenuController::class, 'menus'])->name('menus');
 Route::get('/contact', [ContactFormController::class, 'showForm'])->name('contact.form');
@@ -37,6 +38,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::resource('products', ProductController::class);
     Route::put('products/{id}/updateQuantity', [ProductController::class, 'updateQuantity'])
         ->name('products.updateQuantity');
+    Route::post('products/{id}/toggle-special', [ProductController::class, 'toggleSpecial'])
+        ->name('products.toggleSpecial');
 
     Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::put('orders/{orderId}/status', [AdminOrderController::class, 'updateStatus'])

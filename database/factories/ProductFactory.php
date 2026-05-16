@@ -15,6 +15,7 @@ class ProductFactory extends Factory
             'quantity' => 20,
             'img' => null,
             'category' => 'hot',
+            'is_special' => false,
         ];
     }
 }

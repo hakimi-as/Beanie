@@ -61,6 +61,14 @@
                 </td>
                 <td class="px-5 py-3">
                     <div class="flex items-center gap-2">
+                        <form method="POST" action="{{ route('admin.products.toggleSpecial', $product->id) }}" class="inline">
+                            @csrf
+                            <button type="submit"
+                                    title="{{ $product->is_special ? 'Remove Special' : 'Mark as Today\'s Special' }}"
+                                    class="text-xs mr-2 {{ $product->is_special ? 'text-yellow-500 font-bold' : 'text-coffee-muted hover:text-yellow-500' }} transition-colors">
+                                ⭐
+                            </button>
+                        </form>
                         <a href="{{ route('admin.products.edit', $product->id) }}"
                            class="text-blue-600 hover:text-blue-800 text-xs font-medium">Edit</a>
                         <form method="POST" action="{{ route('admin.products.destroy', $product->id) }}"
