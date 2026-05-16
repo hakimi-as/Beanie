@@ -50,3 +50,13 @@ it('unknown route returns 404 with custom message', function () {
         ->assertStatus(404)
         ->assertSee('Lost in the coffee aisle');
 });
+
+it('product imgUrl returns asset path for seeded images', function () {
+    $product = \App\Models\Product::factory()->create(['img' => 'images/americano.jpg']);
+    expect($product->imgUrl())->toContain('images/americano.jpg');
+});
+
+it('product imgUrl returns storage path for uploaded images', function () {
+    $product = \App\Models\Product::factory()->create(['img' => 'products/some-upload.jpg']);
+    expect($product->imgUrl())->toContain('storage/products/some-upload.jpg');
+});
