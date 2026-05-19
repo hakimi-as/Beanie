@@ -18,6 +18,7 @@
                 <a href="{{ route('menus') }}" class="text-coffee-muted hover:text-coffee-surface transition-colors">Menu</a>
                 <a href="{{ route('contact.form') }}" class="text-coffee-muted hover:text-coffee-surface transition-colors">Contact</a>
                 @auth
+                    <a href="{{ route('profile') }}" class="text-coffee-muted hover:text-coffee-surface transition-colors">Profile</a>
                     <a href="{{ route('order.status') }}" class="text-coffee-muted hover:text-coffee-surface transition-colors">My Orders</a>
                     <a href="{{ route('checkout') }}"
                        id="cart-nav-btn"

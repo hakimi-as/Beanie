@@ -18,6 +18,9 @@ class Product extends Model
         if (!$this->img) {
             return null;
         }
+        if (\Illuminate\Support\Str::startsWith($this->img, ['http://', 'https://'])) {
+            return $this->img;
+        }
         return \Illuminate\Support\Str::startsWith($this->img, 'images/')
             ? asset($this->img)
             : asset('storage/' . $this->img);

@@ -32,3 +32,6 @@ Thumbs.db
 
 # Dependencies lock
 /package-lock.json
+
+# Claude Code internal files
+/.claude/

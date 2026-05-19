@@ -10,7 +10,7 @@ class UserController extends Controller
 {
     public function index()
     {
-        $users = \App\Models\User::withCount('orders')->latest()->get();
+        $users = \App\Models\User::withCount('orders')->latest()->paginate(15);
         return view('admin.users.index', compact('users'));
     }
 
