@@ -2,16 +2,15 @@
 
 namespace App\Providers;
 
+use App\Http\Responses\CustomLoginResponse;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Fortify\Contracts\LoginResponse;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        $this->app->singleton(LoginResponse::class, CustomLoginResponse::class);
+        //
     }
 
     /**
@@ -19,6 +18,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->app->booted(function () {
+            $this->app->singleton(LoginResponse::class, CustomLoginResponse::class);
+        });
+
         \Illuminate\Pagination\Paginator::useTailwind();
 
         \Illuminate\Support\Facades\View::composer('admin.layouts.admin', function ($view) {

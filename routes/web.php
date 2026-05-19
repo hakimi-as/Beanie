@@ -4,6 +4,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactFormController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\ContactFormController as AdminContactFormController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
@@ -21,10 +22,19 @@ Route::get('/menus', [MenuController::class, 'menus'])->name('menus');
 Route::get('/contact', [ContactFormController::class, 'showForm'])->name('contact.form');
 Route::post('/contact', [ContactFormController::class, 'submitForm'])->name('contact.submit');
 
+// Dashboard — redirect based on role
+Route::get('/dashboard', function () {
+    return auth()->user()?->is_admin
+        ? redirect('/admin')
+        : redirect('/');
+})->middleware('auth')->name('dashboard');
+
 // Authenticated customer routes
 Route::middleware('auth')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
-    Route::get('/profile', fn() => view('profile', ['user' => auth()->user()]))->name('profile');
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
+    Route::patch('/profile', [ProfileController::class, 'update']);
+    Route::delete('/profile', [ProfileController::class, 'destroy']);
     Route::post('/orders', [OrderController::class, 'store'])->name('order.store');
     Route::get('/order/status', [OrderController::class, 'status'])->name('order.status');
     Route::get('/order/unsuccessful', fn() => view('unsuccessful'))->name('order.unsuccessful');

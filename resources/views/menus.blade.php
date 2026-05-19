@@ -47,9 +47,13 @@
              id="card-{{ $product->id }}">
 
             {{-- Image area --}}
-            <div class="h-36 flex items-center justify-center text-5xl"
-                 style="background: linear-gradient(135deg, #FAF0DC, #D2A679);">
-                ☕
+            <div class="h-48 overflow-hidden relative bg-gradient-to-br from-amber-100 to-amber-300">
+                @if($product->imgUrl())
+                <img src="{{ $product->imgUrl() }}"
+                     alt="{{ $product->name }}"
+                     class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                     onerror="this.style.display='none'">
+                @endif
             </div>
 
             <div class="p-4">
